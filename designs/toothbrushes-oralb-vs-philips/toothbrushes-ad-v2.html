@@ -1,0 +1,368 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Yestahell — Oral-B iO vs Philips Sonicare (v2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #030b16;
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      overflow: hidden;
+      background: #030b16;
+    }
+
+    /* Hero Commercial Photo with subtle micro-sharpening */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1350px;
+      object-fit: cover;
+      object-position: center 54%;
+      filter: url(#micro-sharpen) contrast(1.05) saturate(1.1);
+    }
+
+    /* Subtle cinematic vignettes for razor-sharp text contrast */
+    .top-vignette {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 360px;
+      background: linear-gradient(
+        180deg,
+        rgba(3, 10, 22, 0.94) 0%,
+        rgba(3, 10, 22, 0.72) 55%,
+        rgba(3, 10, 22, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    .bottom-vignette {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 220px;
+      background: linear-gradient(
+        0deg,
+        rgba(2, 8, 18, 0.94) 0%,
+        rgba(2, 8, 18, 0.62) 52%,
+        rgba(2, 8, 18, 0) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Top Header Area */
+    .header {
+      position: absolute;
+      top: 24px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      z-index: 10;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 22px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      backdrop-filter: blur(10px);
+      color: #7dd3fc;
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .eyebrow-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff8a1f;
+      box-shadow: 0 0 12px #ff8a1f;
+    }
+
+    .headline {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 8px 32px rgba(0, 0, 0, 0.65);
+      margin-bottom: 18px;
+    }
+
+    .headline .accent-orange {
+      color: #ff9a2e;
+    }
+
+    .subheadline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: 25px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #f0f9ff;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.72);
+      white-space: nowrap;
+    }
+
+    .subheadline .hl-blue {
+      color: #93c5fd;
+    }
+
+    .subheadline .hl-cyan {
+      color: #5eead4;
+    }
+
+    .sub-vs {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 11px;
+      border-radius: 8px;
+      background: rgba(255, 154, 46, 0.2);
+      border: 1px solid rgba(255, 154, 46, 0.65);
+      color: #ffb03a;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      direction: ltr;
+    }
+
+    /* Center VS Badge */
+    .vs-badge {
+      position: absolute;
+      top: 400px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff7b1a 0%, #ffad33 100%);
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #06101f;
+      letter-spacing: 1px;
+      box-shadow: 0 0 28px rgba(255, 138, 31, 0.65), 0 8px 20px rgba(0, 0, 0, 0.5);
+      z-index: 12;
+      direction: ltr;
+    }
+
+    /* Sleek Editorial Floating Product Labels (NO heavy cards!) */
+    .product-label {
+      position: absolute;
+      top: 690px;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .label-oralb {
+      right: 36px;
+      align-items: flex-end;
+      text-align: right;
+      border-right: 3.5px solid #60a5fa;
+      padding-right: 14px;
+    }
+
+    .label-philips {
+      left: 36px;
+      align-items: flex-start;
+      text-align: left;
+      border-left: 3.5px solid #2dd4bf;
+      padding-left: 14px;
+    }
+
+    .product-brand {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.3px;
+      line-height: 1.1;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+      direction: ltr;
+    }
+
+    .product-series {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.85);
+    }
+
+    .label-oralb .product-series {
+      color: #93c5fd;
+    }
+
+    .label-philips .product-series {
+      color: #5eead4;
+    }
+
+    /* Bottom Educational Footer Bar */
+    .bottom-section {
+      position: absolute;
+      bottom: 26px;
+      left: 44px;
+      right: 44px;
+      z-index: 10;
+    }
+
+    .footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 22px;
+      border-radius: 16px;
+      background: rgba(5, 14, 28, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    .cta-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cta-pill {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, #ff7b1a, #ffad33);
+      color: #06101f;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .brand {
+      direction: ltr;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ff9a2e;
+      box-shadow: 0 0 10px #ff9a2e;
+    }
+  </style>
+</head>
+<body>
+  <!-- SVG micro-sharpen filter for crisp bristles, buttons, and logos -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <filter id="micro-sharpen">
+        <feConvolveMatrix
+          order="3"
+          preserveAlpha="true"
+          kernelMatrix="0 -0.25 0 -0.25 2 -0.25 0 -0.25 0"
+        />
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="canvas">
+    <img
+      class="hero-bg"
+      src="./toothbrushes-hero-raw.jpg"
+      alt="Oral-B iO Series 5 vs Philips Sonicare 4100"
+    />
+    <div class="top-vignette"></div>
+    <div class="bottom-vignette"></div>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span>مقارنة تقنية • تقنيتان مختلفتان لتنظيف أسنانك</span>
+      </div>
+      <h1 class="headline">
+        أورال-بي <span class="accent-orange">ولا</span> فيليبس؟
+      </h1>
+      <p class="subheadline">
+        <span class="hl-blue">حركة دائرية مع اهتزازات دقيقة</span>
+        <span class="sub-vs">VS</span>
+        <span class="hl-cyan">تقنية الاهتزازات الصوتية</span>
+      </p>
+    </header>
+
+    <!-- Center VS Badge -->
+    <div class="vs-badge">VS</div>
+
+    <!-- Clean Editorial Floating Product Identifiers (NO boxes/cards) -->
+    <div class="product-label label-oralb">
+      <div class="product-brand">Oral-B iO</div>
+      <div class="product-series">رأس دائري • اهتزازات دقيقة</div>
+    </div>
+
+    <div class="product-label label-philips">
+      <div class="product-brand">Philips Sonicare</div>
+      <div class="product-series">تقنية الاهتزازات الصوتية</div>
+    </div>
+
+    <!-- Bottom Educational Footer Bar -->
+    <section class="bottom-section">
+      <div class="footer-bar">
+        <div class="cta-text">
+          <span class="cta-pill">مين الأنسب لك؟</span>
+          <span>اكتشف الفرق في التنظيف والتجربة والمميزات</span>
+        </div>
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>Yestahell.com</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
+
